@@ -1,0 +1,284 @@
+[
+ {
+  "id": "s01",
+  "label": "MirRooms-Syn 1",
+  "group": "MirRooms-Syn",
+  "model": "mast3r",
+  "models": [
+   "mast3r",
+   "moge2",
+   "pi3"
+  ],
+  "V": {
+   "mast3r": 2,
+   "moge2": 1,
+   "pi3": 8
+  },
+  "has_mirror": true
+ },
+ {
+  "id": "s02",
+  "label": "MirRooms-Syn 2",
+  "group": "MirRooms-Syn",
+  "model": "moge2",
+  "models": [
+   "moge2"
+  ],
+  "V": {
+   "moge2": 1
+  },
+  "has_mirror": true
+ },
+ {
+  "id": "s03",
+  "label": "MirRooms-Syn 3",
+  "group": "MirRooms-Syn",
+  "model": "pi3",
+  "models": [
+   "pi3",
+   "mast3r",
+   "moge2"
+  ],
+  "V": {
+   "mast3r": 2,
+   "moge2": 1,
+   "pi3": 8
+  },
+  "has_mirror": true
+ },
+ {
+  "id": "s11",
+  "label": "MirRooms-Syn 4",
+  "group": "MirRooms-Syn",
+  "model": "mast3r",
+  "models": [
+   "mast3r",
+   "moge2",
+   "pi3"
+  ],
+  "V": {
+   "mast3r": 2,
+   "moge2": 1,
+   "pi3": 8
+  },
+  "has_mirror": true
+ },
+ {
+  "id": "s12",
+  "label": "MirRooms-Syn 5",
+  "group": "MirRooms-Syn",
+  "model": "mast3r",
+  "models": [
+   "mast3r",
+   "moge2",
+   "pi3"
+  ],
+  "V": {
+   "mast3r": 2,
+   "moge2": 1,
+   "pi3": 8
+  },
+  "has_mirror": true
+ },
+ {
+  "id": "s13",
+  "label": "MirRooms-Syn 6",
+  "group": "MirRooms-Syn",
+  "model": "mast3r",
+  "models": [
+   "mast3r",
+   "moge2",
+   "pi3"
+  ],
+  "V": {
+   "mast3r": 2,
+   "moge2": 1,
+   "pi3": 8
+  },
+  "has_mirror": true
+ },
+ {
+  "id": "s04",
+  "label": "MirRooms-Real 1",
+  "group": "MirRooms-Real",
+  "model": "mast3r",
+  "models": [
+   "mast3r",
+   "moge2",
+   "pi3"
+  ],
+  "V": {
+   "mast3r": 2,
+   "moge2": 1,
+   "pi3": 8
+  },
+  "has_mirror": true
+ },
+ {
+  "id": "s05",
+  "label": "MirRooms-Real 2",
+  "group": "MirRooms-Real",
+  "model": "mast3r",
+  "models": [
+   "mast3r",
+   "moge2",
+   "pi3"
+  ],
+  "V": {
+   "mast3r": 2,
+   "moge2": 1,
+   "pi3": 8
+  },
+  "has_mirror": true
+ },
+ {
+  "id": "s06",
+  "label": "MirRooms-Real 3",
+  "group": "MirRooms-Real",
+  "model": "pi3",
+  "models": [
+   "pi3",
+   "mast3r",
+   "moge2"
+  ],
+  "V": {
+   "mast3r": 2,
+   "moge2": 1,
+   "pi3": 8
+  },
+  "has_mirror": true
+ },
+ {
+  "id": "s07",
+  "label": "MirRooms-Real 4",
+  "group": "MirRooms-Real",
+  "model": "moge2",
+  "models": [
+   "moge2"
+  ],
+  "V": {
+   "moge2": 1
+  },
+  "has_mirror": true
+ },
+ {
+  "id": "s08",
+  "label": "MirRooms-Real 5",
+  "group": "MirRooms-Real",
+  "model": "moge2",
+  "models": [
+   "moge2"
+  ],
+  "V": {
+   "moge2": 1
+  },
+  "has_mirror": true
+ },
+ {
+  "id": "s09",
+  "label": "MirRooms-Real 6",
+  "group": "MirRooms-Real",
+  "model": "pi3",
+  "models": [
+   "pi3",
+   "mast3r",
+   "moge2"
+  ],
+  "V": {
+   "mast3r": 2,
+   "moge2": 1,
+   "pi3": 8
+  },
+  "has_mirror": true
+ },
+ {
+  "id": "s10",
+  "label": "Reflect3R",
+  "group": "Reflect3R",
+  "model": "moge2",
+  "models": [
+   "moge2"
+  ],
+  "V": {
+   "moge2": 1
+  },
+  "has_mirror": true
+ },
+ {
+  "id": "s14",
+  "label": "fire 03",
+  "group": "7Scenes",
+  "model": "pi3",
+  "models": [
+   "pi3",
+   "mast3r",
+   "moge2"
+  ],
+  "V": {
+   "mast3r": 2,
+   "moge2": 1,
+   "pi3": 5
+  },
+  "has_mirror": false
+ },
+ {
+  "id": "s15",
+  "label": "fire 04",
+  "group": "7Scenes",
+  "model": "moge2",
+  "models": [
+   "moge2"
+  ],
+  "V": {
+   "moge2": 1
+  },
+  "has_mirror": false
+ },
+ {
+  "id": "s16",
+  "label": "office 09",
+  "group": "7Scenes",
+  "model": "moge2",
+  "models": [
+   "moge2"
+  ],
+  "V": {
+   "moge2": 1
+  },
+  "has_mirror": false
+ },
+ {
+  "id": "s17",
+  "label": "pumpkin 07",
+  "group": "7Scenes",
+  "model": "mast3r",
+  "models": [
+   "mast3r",
+   "moge2",
+   "pi3"
+  ],
+  "V": {
+   "mast3r": 2,
+   "moge2": 1,
+   "pi3": 5
+  },
+  "has_mirror": false
+ },
+ {
+  "id": "s18",
+  "label": "redkitchen 03",
+  "group": "7Scenes",
+  "model": "mast3r",
+  "models": [
+   "mast3r",
+   "moge2",
+   "pi3"
+  ],
+  "V": {
+   "mast3r": 2,
+   "moge2": 1,
+   "pi3": 5
+  },
+  "has_mirror": false
+ }
+]

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MirR3R</title>
+<meta name="description" content="MirR3R: Enabling Mirror Reflection Understanding in Feed-Forward 3D Reconstruction">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=vid1">
+</head>
+<body>
+
+<!-- ============ HERO (TODO: authors, venue, links) ============ -->
+<header class="hero">
+  <h1><span>MirR3R</span></h1>
+  <p class="subtitle">Enabling <u>Mir</u>ror <u>R</u>eflection Understanding in Feed-Forward <u>3</u>D <u>R</u>econstruction</p>
+  <p class="authors"><a href="https://sa011.github.io" target="_blank" rel="noopener">Sk. Sabit Bin Mosaddek</a>, <a href="https://github.com/jai-1108" target="_blank" rel="noopener">Jai Nilesh Vasi</a>, <a href="https://akshatdave.github.io/" target="_blank" rel="noopener">Akshat Dave</a></p>
+  <p class="affil"><a href="https://photon-intelligence-lab.github.io/index.html" target="_blank" rel="noopener">Photon Intelligence Lab</a>, Stony Brook University</p>
+  <nav class="links">
+    <a class="btn" href="#" aria-disabled="true" data-tip="Coming soon">arXiv</a>
+    <a class="btn" href="#video">Video</a>
+    <a class="btn" href="#" aria-disabled="true" data-tip="Coming soon">Code</a>
+    <a class="btn" href="#" aria-disabled="true" data-tip="Coming soon">Dataset</a>
+  </nav>
+</header>
+
+<!-- ============ TEASER: input | prediction, with a selector ============ -->
+<section id="teaser">
+  <div class="wide">
+    <div class="tz">
+
+      <article class="tz-card">
+        <h3><span class="k">A</span>Mirror depth ambiguity</h3>
+        <p class="tz-sub"><span class="warn">&#9888;</span> Existing models treat a mirror as either a <b class="portal">portal</b> or a <b class="poster">poster</b>.</p>
+        <div class="tz-a">
+          <div class="tz-photos">
+            <img src="assets/a_photo1.png" alt="input view 1">
+            <img src="assets/a_photo2.png" alt="input view 2">
+            <span class="cap">multi-view images</span>
+          </div>
+          <div class="tz-clouds">
+            <figure><img src="assets/a_portal.png" alt="MASt3R point cloud"><figcaption><b class="portal">MASt3R</b>: points <i>behind</i> the mirror</figcaption></figure>
+            <figure><img src="assets/a_poster.png" alt="Pi3 point cloud"><figcaption><b class="poster">&pi;&sup3;</b>: points <i>on</i> the mirror</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="tz-card">
+        <h3><span class="k">B</span>MirR3R: our contributions</h3>
+        <p class="tz-sub">Mirror-aware feed-forward 3D reconstruction.</p>
+        <img class="tz-main" src="assets/b_cloud.png" alt="MirR3R point cloud with transmitted, mirror and reflected points">
+        <ol class="tz-list">
+          <li><span class="n">1</span><span><b>Plug-and-play fine-tuning</b> that jointly recovers <b class="c-tran">transmitted</b>, <b class="c-mirr">mirror</b> and <b class="c-refl">reflected</b> points from <u>any feed-forward 3D model</u>.</span></li>
+          <li><span class="n">2</span><span><b>MirRooms-Syn:</b> synthetic training data.</span></li>
+          <li><span class="n">3</span><span><b>MirRooms-Real:</b> real-world benchmark.</span></li>
+        </ol>
+      </article>
+
+      <article class="tz-card">
+        <h3><span class="k">C</span>MirR3R results</h3>
+        <p class="tz-sub">Improvement on mirror scenes while preserving model capability on non-mirror scenes.</p>
+        <img class="tz-main" src="assets/c_radar.png" alt="Radar chart of pretrained versus MirR3R across models and datasets">
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="abstract">
+  <div class="wrap">
+    <h2>Abstract</h2>
+    <p class="justify">A pixel on a mirror is not one 3D point but three: the mirror surface, the virtual object behind it, and the real object it reflects. Yet feed-forward 3D models output only one point per pixel, so they read the mirror as a portal or as a poster. We introduce MirR3R, a plug-and-play method that makes any feed-forward 3D model mirror-aware through fine-tuning with two-pass inference. The first pass reads the mirror as a portal and predicts the transmitted points behind it. With the mirror masked, the second pass reads it as a poster and predicts the mirror points. Reflecting the transmitted points across the mirror plane gives the reflected points. We build MirRooms-Syn, which procedurally places mirrors in indoor scenes for training, and MirRooms-Real, which scans each real mirror exposed and covered, for evaluation. Across monocular, pair, and multi-view models, MirR3R reduces the combined relative depth error by over 60% on synthetic and real data, while preserving model performance on general scenes without mirrors.</p>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap">
+    <h2>Video</h2>
+    <!-- TODO: set data-yt to the YouTube ID. Empty = placeholder. -->
+    <div class="video" data-yt="">
+      <div class="ph" style="aspect-ratio:16/9">Video coming soon</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE 3D ============ -->
+<section id="viewer">
+  <div class="wide">
+    <h2>Interactive 3D Examples</h2>
+    <p class="lead">Drag to rotate, right-drag or shift-drag to pan, scroll to zoom, W A S D Q E to fly, double-click a point to rotate around it.</p>
+    <div class="controls">
+      <span class="mgroup">Model <span id="model" class="mbtns"></span></span>
+      <span class="mgroup">Variant <span id="variant" class="vbtns"></span></span>
+      <label><input type="checkbox" id="l-real" checked> Real</label>
+      <label><input type="checkbox" id="l-tran" checked> <span class="dot tran"></span>Transmitted</label>
+      <label><input type="checkbox" id="l-mirr" checked> <span class="dot mirr"></span>Mirror</label>
+      <label><input type="checkbox" id="l-refl" checked> <span class="dot refl"></span>Reflected</label>
+      <button type="button" id="v-reset" class="btn-sm">Reset view</button>
+      <span id="v-status" class="small"></span>
+    </div>
+    <p class="vdesc" id="v-desc"></p>
+    <canvas id="gl"></canvas>
+    <div id="v-inputs" class="v-inputs"></div>
+    <h3 class="scenes-h">Scenes</h3>
+    <div id="scenes" class="scenes"></div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <h2>Before / After</h2>
+    <p class="lead">Drag to compare the pretrained model and MirR3R. The bottom strip is ground truth: drag the horizontal line to reveal more of it. Pick a model above and a scene below.</p>
+    <div class="controls"><span class="mgroup">Model <span id="cmp-model" class="mbtns"></span></span></div>
+    <div class="cmp" id="cmp">
+      <img class="a" id="cmp-a" alt="pretrained">
+      <img class="b" id="cmp-b" alt="MirR3R">
+      <div class="gtbg" id="cmp-gtbg"></div><img class="c" id="cmp-c" alt="ground truth">
+      <div class="lw" id="cmp-wa"><span class="lab l">Pretrained</span></div><div class="lw" id="cmp-wb"><span class="lab r">MirR3R</span></div><div class="lw" id="cmp-wc"><span class="lab gt" id="cmp-gtlab">Ground truth</span></div>
+      <div class="line v" id="cmp-l1"></div><div class="line hz" id="cmp-l2"></div>
+    </div>
+    <h3 class="scenes-h">Scenes</h3>
+    <div id="cmp-scenes" class="scenes"></div>
+  </div>
+</section>
+
+<!-- ============ WEIGHT INTERPOLATION ============ -->
+<section id="interpolation">
+  <div class="wrap">
+    <h2>Weight Interpolation</h2>
+    <p class="lead">Interpolating the weights between the pretrained model and MirR3R trades off mirror understanding against generalization, without retraining. Drag &alpha; from 0 (pretrained) to 1 (MirR3R); drag the vertical bar to compare with the ground truth on the right. On mirror scenes the error drops steadily as &alpha; grows. On scenes without mirrors, MASt3R and &pi;&sup3; lose some accuracy at large &alpha;, while MoGe-2 does not. A small &alpha; of 0.2 to 0.3 already gives most of the mirror gain and stays within about 3% of the pretrained model on scenes without mirrors.</p>
+    <div class="formula">&theta;<sub>&alpha;</sub> = (1 &minus; &alpha;)&thinsp;&theta;<sub>pre</sub> + &alpha;&thinsp;&theta;<sub>MirR3R</sub></div>
+    <div class="controls">
+      <span class="mgroup">Model <span id="ip-model" class="mbtns"></span></span>
+      <span class="mgroup">Scene <span id="ip-kind" class="vbtns"></span></span>
+    </div>
+    <div class="interp">
+      <div>
+        <div class="img"><img id="ip-img" alt="point cloud at the chosen alpha"><img class="gt" id="ip-gt" alt="ground truth"><div class="hz" id="ip-hz" title="drag to reveal the ground truth"></div><span class="lab l" id="ip-lab">&alpha; = 0.0</span><div class="gtw" id="ip-gtw"><span class="lab gtl">Ground truth</span></div></div>
+        <div class="slider-row">
+          <span class="small">Pretrained</span>
+          <input type="range" id="ip" min="0" max="1" step="0.1" value="0" aria-label="alpha">
+          <span class="small">MirR3R</span>
+        </div>
+      </div>
+      <div>
+        <h3 id="ip-title" class="ip-title"></h3>
+        <svg id="ip-chart" viewBox="0 0 360 270" width="100%" role="img" aria-label="error reduction versus alpha"></svg>
+        <div class="legend">
+          <span><i class="ln" style="background:#1f77b4"></i>MiRR3R-synth (mirror, combined)</span>
+          <span><i class="ln sq" style="background:#d95f02"></i>7-Scenes (no mirror)</span>
+        </div>
+        <p class="small" id="ip-vals" style="text-align:center;margin-top:6px"></p>
+        <p class="small" style="text-align:center;margin-top:2px">Relative improvement of Rel<sub>d</sub> over the pretrained model (&alpha; = 0). Higher is better.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dataset">
+  <div class="wide">
+    <h2>MirRooms Dataset</h2>
+    <p class="lead" id="ds-lead"></p>
+    <div class="tabs" id="ds-tabs">
+      <button data-k="syn">MirRooms-Syn</button>
+      <button class="on" data-k="real">MirRooms-Real</button>
+    </div>
+    <div class="dgrid" id="ds-grid"></div>
+  </div>
+  <div class="dmodal" id="ds-modal" hidden>
+    <div class="dpanel" role="dialog" aria-modal="true" aria-labelledby="ds-mt">
+      <button type="button" class="dclose" id="ds-close" aria-label="close">&times;</button>
+      <button type="button" class="dnav l" id="ds-prev" aria-label="previous">&#8249;</button>
+      <button type="button" class="dnav r" id="ds-next" aria-label="next">&#8250;</button>
+      <h3 id="ds-mt"></h3>
+      <div id="ds-mb"></div>
+    </div>
+  </div>
+</section>
+
+<section id="updates">
+  <div class="wrap">
+    <h2>Updates</h2>
+    <ul class="updates">
+      <li><b>2026-12-04</b> Project page released.</li>
+      <li><b>Coming soon</b> arXiv, code, and the MirRooms-Syn and MirRooms-Real data.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="ack">
+  <div class="wrap">
+    <h2>Acknowledgements</h2>
+    <!-- TODO: add names / funding here if any -->
+    <p class="small justify">We thank Research Computing &amp; Informatics (RCI) at Stony Brook University for access to the NVwulf GPU cluster. MirRooms-Syn is built on 3D-FRONT, SceneNet, Replica, Matterport3D, HM3D and ARKitScenes, with objects from Objaverse. MirR3R builds on MoGe-2, MASt3R and &pi;&sup3;.</p>
+  </div>
+</section>
+
+<section id="bibtex">
+  <div class="wrap">
+    <h2>Citation</h2>
+    <div class="bib">
+      <button id="copy">Copy</button>
+<pre id="bibtext">@inproceedings{mirr3r,
+  title     = {MirR3R: Enabling Mirror Reflection Understanding in Feed-Forward 3D Reconstruction},
+  author    = {TODO},
+  booktitle = {TODO},
+  year      = {TODO}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer>MirR3R project page. Layout inspired by the <a href="https://vggt-omega.github.io/" target="_blank" rel="noopener">VGGT-&Omega; project page</a>.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js?v=vid1"></script>
+<script src="viewer.js?v=vid1"></script>
+</body>
+</html>
