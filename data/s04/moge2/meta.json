@@ -38,6 +38,11 @@
    "tran": "gt_tran.bin",
    "mirr": "gt_mirr.bin",
    "refl": "gt_refl.bin"
+  },
+  "reflect3r": {
+   "real": "reflect3r_real.bin",
+   "mirr": "reflect3r_mirr.bin",
+   "refl": "reflect3r_refl.bin"
   }
  },
  "files": {},

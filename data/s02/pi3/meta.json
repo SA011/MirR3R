@@ -1,0 +1,83 @@
+{
+ "V": 8,
+ "n_mirror": 59941,
+ "n_real": 70192,
+ "center": [
+  26.398361206054688,
+  1.782735824584961,
+  1.3999954462051392
+ ],
+ "half": 7.24119758605957,
+ "variants": {
+  "pretrained": {
+   "real": "pretrained_real.bin",
+   "mixed": "pretrained_mixed.bin"
+  },
+  "pre2pass": {
+   "real": "pretrained_real.bin",
+   "tran": "pretrained_mixed.bin",
+   "mirr": "pre2pass_mirr.bin",
+   "refl": "pre2pass_refl.bin"
+  },
+  "ours": {
+   "real": "ours_real.bin",
+   "tran": "ours_tran.bin",
+   "mirr": "ours_mirr.bin",
+   "refl": "ours_refl.bin"
+  },
+  "ft_tran": {
+   "real": "ft_tran_real.bin",
+   "tran": "ft_tran.bin"
+  },
+  "ft_mirr": {
+   "real": "ft_mirr_real.bin",
+   "mirr": "ft_mirr.bin"
+  },
+  "gt": {
+   "real": "gt_real.bin",
+   "tran": "gt_tran.bin",
+   "mirr": "gt_mirr.bin",
+   "refl": "gt_refl.bin"
+  }
+ },
+ "files": {},
+ "focus": [
+  0.06554267555475235,
+  0.0015495632542297244,
+  -0.028438089415431023
+ ],
+ "focus_r": 0.3689107298851013,
+ "cam": {
+  "pos": [
+   -0.029090420375982,
+   0.1623714605047634,
+   -0.02023807742691637
+  ],
+  "R": [
+   0.9689490906568389,
+   0.03308307286643485,
+   -0.245037078837059,
+   0.24726030760169296,
+   -0.12964386078408294,
+   0.9602368508059425,
+   3.276855887782862e-08,
+   -0.9910085668906762,
+   -0.13379843178934325
+  ],
+  "fov": 66.92483869122972,
+  "cx": 0.49902344812289434,
+  "cy": 0.4990234482634873
+ },
+ "has_mirror": true,
+ "view": {
+  "yaw": -44.1,
+  "el": 38.0,
+  "t": [
+   0.0323,
+   -1e-05,
+   -0.0275
+  ],
+  "r": 0.75184,
+  "fit": 1.0
+ }
+}

@@ -22,10 +22,14 @@
   "group": "MirRooms-Syn",
   "model": "moge2",
   "models": [
-   "moge2"
+   "moge2",
+   "mast3r",
+   "pi3"
   ],
   "V": {
-   "moge2": 1
+   "mast3r": 2,
+   "moge2": 1,
+   "pi3": 8
   },
   "has_mirror": true
  },
@@ -154,10 +158,14 @@
   "group": "MirRooms-Real",
   "model": "moge2",
   "models": [
-   "moge2"
+   "moge2",
+   "mast3r",
+   "pi3"
   ],
   "V": {
-   "moge2": 1
+   "mast3r": 2,
+   "moge2": 1,
+   "pi3": 8
   },
   "has_mirror": true
  },
@@ -167,10 +175,14 @@
   "group": "MirRooms-Real",
   "model": "moge2",
   "models": [
-   "moge2"
+   "moge2",
+   "mast3r",
+   "pi3"
   ],
   "V": {
-   "moge2": 1
+   "mast3r": 2,
+   "moge2": 1,
+   "pi3": 8
   },
   "has_mirror": true
  },
@@ -193,7 +205,46 @@
  },
  {
   "id": "s10",
-  "label": "Reflect3R",
+  "label": "Reflect3R 1",
+  "group": "Reflect3R",
+  "model": "moge2",
+  "models": [
+   "moge2"
+  ],
+  "V": {
+   "moge2": 1
+  },
+  "has_mirror": true
+ },
+ {
+  "id": "s19",
+  "label": "Reflect3R 2",
+  "group": "Reflect3R",
+  "model": "moge2",
+  "models": [
+   "moge2"
+  ],
+  "V": {
+   "moge2": 1
+  },
+  "has_mirror": true
+ },
+ {
+  "id": "s20",
+  "label": "Reflect3R 3",
+  "group": "Reflect3R",
+  "model": "moge2",
+  "models": [
+   "moge2"
+  ],
+  "V": {
+   "moge2": 1
+  },
+  "has_mirror": true
+ },
+ {
+  "id": "s21",
+  "label": "Reflect3R 4",
   "group": "Reflect3R",
   "model": "moge2",
   "models": [
@@ -227,10 +278,14 @@
   "group": "7Scenes",
   "model": "moge2",
   "models": [
-   "moge2"
+   "moge2",
+   "mast3r",
+   "pi3"
   ],
   "V": {
-   "moge2": 1
+   "mast3r": 2,
+   "moge2": 1,
+   "pi3": 5
   },
   "has_mirror": false
  },
@@ -240,10 +295,14 @@
   "group": "7Scenes",
   "model": "moge2",
   "models": [
-   "moge2"
+   "moge2",
+   "mast3r",
+   "pi3"
   ],
   "V": {
-   "moge2": 1
+   "mast3r": 2,
+   "moge2": 1,
+   "pi3": 5
   },
   "has_mirror": false
  },
