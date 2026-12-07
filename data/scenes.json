@@ -85,23 +85,6 @@
   "has_mirror": true
  },
  {
-  "id": "s13",
-  "label": "MirRooms-Syn 6",
-  "group": "MirRooms-Syn",
-  "model": "mast3r",
-  "models": [
-   "mast3r",
-   "moge2",
-   "pi3"
-  ],
-  "V": {
-   "mast3r": 2,
-   "moge2": 1,
-   "pi3": 8
-  },
-  "has_mirror": true
- },
- {
   "id": "s04",
   "label": "MirRooms-Real 1",
   "group": "MirRooms-Real",

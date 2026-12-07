@@ -14,7 +14,7 @@
               ft_tran:'FT = fine-tuned. Fine-tuned with only the transmitted target. It sees through the mirror, but gives no mirror surface or reflected points.',
               ft_mirr:'FT = fine-tuned. Fine-tuned with only the mirror-surface target. It gives the mirror surface, but not what is behind it.'};
   const MODELS={moge2:'MoGe-2',mast3r:'MASt3R',pi3:'π³'};
-  const COL={tran:0xe8923a,mirr:0x3b7fd4,refl:0xc04a8a,mixed:0x7a5cc0};
+  const COL={tran:0xe8782a,mirr:0x3f87b3,refl:0x9aa81f,mixed:0x7a5cc0};
   const TINT=0.5;
   const LAY=['real','tran','mirr','refl','mixed'], TOG=['real','tran','mirr','refl'];
   const $=function(i){return document.getElementById(i)};
@@ -99,13 +99,13 @@
 
   // ---- free camera: explicit pose (C.position, C.quaternion) + pivot T (scene center) ----
   const T=new THREE.Vector3(), V3=THREE.Vector3, RC=new THREE.Raycaster();
-  let home=null;
+  let home=null, UP=new V3(0,1,0);   // UP: the scene vertical (first camera up, snapped to the nearest axis), the turntable axis
+  function snapUp(v){ const a=[Math.abs(v.x),Math.abs(v.y),Math.abs(v.z)], i=a.indexOf(Math.max.apply(null,a)); return new V3(i===0?Math.sign(v.x):0,i===1?Math.sign(v.y):0,i===2?Math.sign(v.z):0); }
   const dist=function(){return C.position.distanceTo(T)};
-  function inputs(meta){   // one row: the input views, then their mirror masks
+  function inputs(meta){   // one column per view: the input view with its mirror mask right below it; the row scrolls sideways
     const box=$('v-inputs'), b=base(); let h='';
-    for(let v=0;v<meta.V;v++) h+='<figure><img src="'+b+'inputs/'+v+'.jpg" alt="input view '+(v+1)+'"><figcaption>View '+(v+1)+'</figcaption></figure>';
-    if(meta.has_mirror){ h+='<span class="isep"></span>';
-      for(let v=0;v<meta.V;v++) h+='<figure><img class="mask" src="'+b+'inputs/mask'+v+'.png" alt="mirror mask '+(v+1)+'"><figcaption>Mask '+(v+1)+'</figcaption></figure>'; }
+    for(let v=0;v<meta.V;v++) h+='<div class="icol"><figure><img src="'+b+'inputs/'+v+'.jpg" alt="input view '+(v+1)+'"></figure>'
+      +(meta.has_mirror?'<figure><img class="mask" src="'+b+'inputs/mask'+v+'.png" alt="mirror mask '+(v+1)+'"></figure>':'')+'</div>';
     box.className='v-inputs';
     box.innerHTML='<div class="irow">'+h+'</div>'+(meta.has_mirror?'':'<p class="nomirror-note">No mirror in this scene, so there is no mask and only real points.</p>');
   }
@@ -117,6 +117,7 @@
     C.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new V3(m[0],m[3],m[6]),new V3(m[1],m[4],m[7]),new V3(m[2],m[5],m[8])));
     C.fov=c.fov; T.set(0,0,0);
     const QS=new URLSearchParams(location.search), auto=QS.get('view')==='auto'&&meta.view, up0=new V3(0,1,0).applyQuaternion(C.quaternion);
+    UP=snapUp(up0);
     if(auto) T.fromArray(meta.view.t);   // auto view (tools/auto_view.py): side-on, from above, aimed at the real + transmitted points
     const rr=auto?meta.view.r:r; C.near=Math.min(r,rr)*0.01; C.far=Math.max(r,rr)*200; C.updateProjectionMatrix();
     const o=auto?meta.view.yaw:parseFloat(QS.get('orbit')||0);   // ?orbit=deg: start rotated about the pivot
@@ -125,17 +126,18 @@
     if(el){ const ax=new V3(1,0,0).applyQuaternion(C.quaternion), q2=new THREE.Quaternion().setFromAxisAngle(ax,-el*Math.PI/180); C.position.sub(T).applyQuaternion(q2).add(T); C.quaternion.premultiply(q2); }
     const ft=parseFloat(QS.get('fit')||(auto?meta.view.fit:0));   // ?fit=1.3: distance so that the scene radius x1.3 fills the frame
     if(ft){ const d=rr*ft/Math.sin(Math.min(c.fov,c.fov*C.aspect)*Math.PI/360); C.position.sub(T).setLength(d).add(T); }
-    if(auto){ C.up.copy(up0); C.lookAt(T); }
+    if(auto){ C.up.copy(UP); C.lookAt(T); }
     const zf=parseFloat(QS.get('zoom')||1); if(zf!==1) C.position.sub(T).multiplyScalar(zf).add(T);
     home={P:C.position.clone(),q:C.quaternion.clone(),T:T.clone(),d:dist()};
     inputs(meta);
   }
   function resetView(){ if(!home) return; C.position.copy(home.P); C.quaternion.copy(home.q); T.copy(home.T); }
-  function rot(dx,dy){   // trackball about T, no pole limits
-    const k=0.006, qx=new THREE.Quaternion().setFromAxisAngle(new V3(0,1,0).applyQuaternion(C.quaternion),-dx*k),
-          qy=new THREE.Quaternion().setFromAxisAngle(new V3(1,0,0).applyQuaternion(C.quaternion),-dy*k),
-          q=qx.multiply(qy);
-    C.position.sub(T).applyQuaternion(q).add(T); C.quaternion.premultiply(q).normalize();
+  function rot(dx,dy){   // turntable about T: left-right turns about the scene's vertical, up-down tilts about the camera's right axis (clamped, never flips over)
+    const k=0.006, qy=new THREE.Quaternion().setFromAxisAngle(UP,-dx*k);
+    C.position.sub(T).applyQuaternion(qy).add(T); C.quaternion.premultiply(qy);
+    const off=C.position.clone().sub(T), el=Math.asin(Math.max(-1,Math.min(1,off.dot(UP)/(off.length()||1)))), d=Math.max(-1.45,Math.min(1.45,el+dy*k))-el;
+    if(d){ const qp=new THREE.Quaternion().setFromAxisAngle(new V3(1,0,0).applyQuaternion(C.quaternion),-d);   // drag down = camera up = the scene follows the cursor down
+      C.position.sub(T).applyQuaternion(qp).add(T); C.quaternion.premultiply(qp).normalize(); }
   }
   function pan(dx,dy){
     const h=2*dist()*Math.tan(C.fov*Math.PI/360)/cv.clientHeight,

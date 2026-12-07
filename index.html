@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=2">
 <link rel="apple-touch-icon" href="assets/favicon.png?v=2">
-<link rel="stylesheet" href="style.css?v=ico2">
+<link rel="stylesheet" href="style.css?v=hr41">
 </head>
 <body>
 
@@ -104,21 +104,59 @@
     </div>
     <p class="vdesc" id="v-desc"></p>
     <canvas id="gl"></canvas>
-    <div id="v-inputs" class="v-inputs"></div>
-    <h3 class="scenes-h">Scenes</h3>
-    <div id="scenes" class="scenes"></div>
+    <div class="vsplit">
+      <div class="vs-l"><h3 class="scenes-h">Input views and mirror masks</h3><div id="v-inputs" class="v-inputs"></div></div>
+      <div class="vs-r"><h3 class="scenes-h">Scenes</h3><div id="scenes" class="scenes"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wide">
+    <h2>Mirror Geometry and Methodology</h2>
+
+    <div class="mpart">
+      <header class="mhead">
+        <h3>Three points behind<br>every mirror pixel</h3>
+        <p>A pixel on a mirror maps to three possible 3D points: the <b class="c-mirr">mirror</b> point on the surface, the <b class="c-tran">transmitted</b> point behind it, and the <b class="c-refl">reflected</b> point in front of it. Reflecting the transmitted point across the mirror plane gives the reflected one, so any two of them determine the third.</p>
+      </header>
+      <figure class="xp plate" id="geo">
+        <img src="assets/method/geo_6.jpg?v=a2" alt="Reflecting the transmitted point across the mirror plane gives the reflected point" style="display:block;width:100%;height:auto">
+      </figure>
+    </div>
+
+    <div class="mpart">
+      <header class="mhead">
+        <h3>One model,<br>run twice</h3>
+        <p>MirR3R runs the same feed-forward 3D model twice with the same weights. Pass 1 takes the original views and gives the <b class="c-tran">transmitted</b> geometry. Pass 2 takes the mirror-masked views and gives the <b class="c-mirr">mirror</b> geometry. The <b class="c-refl">reflected</b> geometry then follows from the mirror plane estimated from the two.</p>
+      </header>
+      <figure class="xp plate" id="pipe">
+        <div class="xp-stage" style="aspect-ratio:3364/970">
+          <img src="assets/method/pipe_1.jpg?v=a2" alt="Pass 1 predicts the transmitted geometry" loading="lazy">
+          <img src="assets/method/pipe_2.jpg?v=a2" alt="A mirror segmentation model gives the mirror-masked images" loading="lazy">
+          <img src="assets/method/pipe_3.jpg?v=a2" alt="Pass 2 predicts the mirror geometry" loading="lazy">
+          <img src="assets/method/pipe_4.jpg?v=a2" alt="The reflected geometry is derived from the two passes" loading="lazy">
+        </div>
+        <div class="xp-chap"></div>
+      </figure>
+    </div>
   </div>
 </section>
 
 <section id="compare">
   <div class="wrap">
-    <h2>Before / After</h2>
-    <p class="lead">Drag to compare the pretrained model and MirR3R. The bottom strip is ground truth: drag the horizontal line to reveal more of it. Pick a model above and a scene below.</p>
-    <div class="controls"><span class="mgroup">Model <span id="cmp-model" class="mbtns"></span></span></div>
+    <h2>Qualitative Comparison</h2>
+    <p class="lead">Compare the pretrained model and MirR3R in 3D. Drag the white lines to move the dividers; the bottom strip is ground truth. Drag anywhere else to rotate, right-drag to pan, double-click to reset. Click the view once to zoom with the scroll wheel. Pick a model above and a scene below.</p>
+    <div class="controls">
+      <span class="mgroup">Model <span id="cmp-model" class="mbtns"></span></span>
+      <label><input type="checkbox" id="c-real" checked> Real</label>
+      <label><input type="checkbox" id="c-tran" checked> <span class="dot tran"></span>Transmitted</label>
+      <label><input type="checkbox" id="c-mirr" checked> <span class="dot mirr"></span>Mirror</label>
+      <label><input type="checkbox" id="c-refl"> <span class="dot refl"></span>Reflected</label>
+      <button type="button" id="cmp-reset" class="btn-sm">Reset view</button>
+    </div>
     <div class="cmp" id="cmp">
-      <img class="a" id="cmp-a" alt="pretrained">
-      <img class="b" id="cmp-b" alt="MirR3R">
-      <div class="gtbg" id="cmp-gtbg"></div><img class="c" id="cmp-c" alt="ground truth">
+      <canvas id="cmp-cv"></canvas><span class="v3d-st small" id="cmp-st"></span>
       <div class="lw" id="cmp-wa"><span class="lab l">Pretrained</span></div><div class="lw" id="cmp-wb"><span class="lab r">MirR3R</span></div><div class="lw" id="cmp-wc"><span class="lab gt" id="cmp-gtlab">Ground truth</span></div>
       <div class="line v" id="cmp-l1"></div><div class="line hz" id="cmp-l2"></div>
     </div>
@@ -139,7 +177,7 @@
     </div>
     <div class="interp">
       <div>
-        <div class="img"><img id="ip-img" alt="point cloud at the chosen alpha"><img class="gt" id="ip-gt" alt="ground truth"><div class="hz" id="ip-hz" title="drag to reveal the ground truth"></div><span class="lab l" id="ip-lab">&alpha; = 0.0</span><div class="gtw" id="ip-gtw"><span class="lab gtl">Ground truth</span></div></div>
+        <div class="img"><canvas id="ip-cv"></canvas><span class="v3d-st small" id="ip-st"></span><div class="hz" id="ip-hz" title="drag to reveal the ground truth"></div><span class="lab l" id="ip-lab">&alpha; = 0.0</span><div class="gtw" id="ip-gtw"><span class="lab gtl">Ground truth</span></div></div>
         <div class="slider-row">
           <span class="small">Pretrained</span>
           <input type="range" id="ip" min="0" max="1" step="0.1" value="0" aria-label="alpha">
@@ -217,7 +255,9 @@
 <footer>MirR3R project page. Layout inspired by the <a href="https://vggt-omega.github.io/" target="_blank" rel="noopener">VGGT-&Omega; project page</a>.</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="script.js?v=ico2"></script>
-<script src="viewer.js?v=ico2"></script>
+<script src="view3d.js?v=hr41"></script>
+<script src="explain.js?v=hr41"></script>
+<script src="script.js?v=hr41"></script>
+<script src="viewer.js?v=hr41"></script>
 </body>
 </html>
