@@ -86,7 +86,7 @@
     syn:'MirRooms-Syn has 2,108 scenes with mirrors (25,095 scans, 449,969 images) from six sources. Mirrors are placed procedurally on walls, and every pixel in the mirror has a mirror depth and a transmitted depth. ',
     real:'MirRooms-Real has 8 scenes and 15,824 frames with mirrors. Each scene is scanned twice, once with the mirror and once with the mirror covered by a checkerboard, so every mirror pixel has a transmitted depth and a mirror-surface depth. '};
   let kind='syn', items=[], cur=-1;
-  function list(k){ return k==='syn'?SYN.map(function(s){return {id:s[0],name:s[1],thumb:A+'syn_'+s[0]+'_thumb.jpg'}}):[1,2,3,4,5,6,7,8].map(function(n){return {id:n,name:'Scene '+n,thumb:A+'real_'+n+'_thumb.jpg'}}); }
+  function list(k){ return k==='syn'?SYN.map(function(s){return {id:s[0],name:s[1],thumb:A+'syn_'+s[0]+'_thumb.jpg'}}):[1,2,3,4,5,6,7,8].map(function(n){return {id:n,name:'Scene '+n,thumb:A+'real_'+n+'_thumb.jpg?v=cap'}}); }
   function show(k){
     kind=k; items=list(k); lead.innerHTML=LEAD[k]+'<span class="clickhint"><i>\u261b</i> Click '+(k==='syn'?'an example':'a scene')+' for details</span>'; grid.className='dgrid '+k;
     grid.innerHTML=items.map(function(o,i){ return '<button type="button" class="dcard" data-i="'+i+'"><span class="dthumb"><img src="'+o.thumb+'" alt="'+o.name+'" loading="lazy"><i class="dexp">Details &#8599;</i></span><span class="dname">'+o.name+'</span></button>'; }).join('');
