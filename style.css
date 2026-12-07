@@ -508,3 +508,21 @@ body.noscroll{overflow:hidden}
 @media (min-width:900px){#method .mhead h3{white-space:normal}}
 @media (min-width:900px){#method .mhead,#method .mpart + .mpart .mhead{grid-template-columns:210px minmax(0,1fr);gap:24px}}
 @media (min-width:900px){#method .mhead h3{white-space:nowrap}}
+
+/* top bar: logo at the left, section links at the right */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;height:52px;padding:0 18px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tb-logo{display:block;flex:none;line-height:0}
+.tb-logo img{display:block;width:30px;height:30px}
+.tb-links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.tb-links::-webkit-scrollbar{display:none}
+.tb-links a{flex:none;padding:6px 12px;font-size:.88rem;font-weight:600;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
+.tb-links a:hover{color:var(--fg);border-bottom-color:var(--dark)}
+section{scroll-margin-top:56px}
+@media (max-width:700px){.topbar{gap:8px;padding:0 10px}.tb-links a{padding:6px 8px;font-size:.8rem}}
+
+/* title: the first letter is the logo (the point-cloud M) */
+.hero h1{display:inline-flex;align-items:baseline;justify-content:center}
+.hero h1 .h1-m{height:.72em;width:auto;align-self:auto;margin-right:.04em;display:inline-block;transform:translateY(0)}
+.hero h1 span{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#111}
+.hero h1 span{color:#1d2025}
+.hero h1 span{color:#4a4f57}
