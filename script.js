@@ -143,7 +143,7 @@
   const cv=document.getElementById('ip-cv'), st=document.getElementById('ip-st'), lab=document.getElementById('ip-lab'), svg=document.getElementById('ip-chart'),
         mbox=document.getElementById('ip-model'), kbox=document.getElementById('ip-kind');
   const NAMES={moge2:'MoGe-2',mast3r:'MASt3R',pi3:'π³'}, COL={moge2:'#D193A7',mast3r:'#E7BD2A',pi3:'#9C85C0'};
-  const KINDS=[['syn','MiRR3R-synth (mirror)'],['ood','7-Scenes (no mirror)']], KC={syn:'#1f77b4',ood:'#d95f02'};
+  const KINDS=[['syn','MirRooms-Syn (mirror)'],['ood','7-Scenes (no mirror)']], KC={syn:'#1f77b4',ood:'#d95f02'};
   const hz=document.getElementById('ip-hz'), box=cv.parentNode, gtw=document.getElementById('ip-gtw');
   const view=window.V3D&&V3D.create(cv,2,{}), SZ=1.6, BG=0xf1f4f9;   // scene 0 = the cloud at alpha (left of the bar), scene 1 = ground truth (right); SZ: points are fewer than in the main viewer, so a bit larger
   if(!view){ st.textContent='The 3D view needs WebGL.'; return; }
@@ -159,9 +159,11 @@
   function load(){   // new model or dataset: camera, ground truth, then the alphas (fetched in the background, built when first shown)
     const my=++tok, dir=dirOf(); st.textContent='Loading…'; st.hidden=false;
     view.get(dir+'meta.json','json').then(function(meta){
-      return layers(dir,meta.gt).then(function(gl){
+      const gls=Object.keys(meta.gt);
+      return Promise.all(gls.map(function(l){ return Promise.all([view.get(dir+meta.gt[l]),view.get(dir+rgbOf(l))]); })).then(function(res){
         if(my!==tok) return;
-        IM=meta; view.setMeta(meta); view.clear(0); view.clear(1);
+        IM=meta; view.setMeta(meta); view.clear(0); view.clear(1);   // setMeta first: the point size comes from this scene's radius
+        const gl=res.map(function(x,i){ return view.layer(gls[i],x[0],x[1],SZ); });
         Object.keys(aObjs).forEach(function(a){ aObjs[a].forEach(function(o){ o.geometry.dispose(); o.material.dispose(); }); }); aObjs={};
         gl.forEach(function(o){ view.groups[1].add(o); }); showAlpha();
         meta.alphas.forEach(function(a){ Object.keys(meta.files[a]).forEach(function(l){ view.get(dir+meta.files[a][l]); }); });

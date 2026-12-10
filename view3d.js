@@ -90,7 +90,8 @@
       if(ptr.size===2){ const a=Array.from(ptr.values()), d2=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y), mx=(a[0].x+a[1].x)/2, my=(a[0].y+a[1].y)/2;
         if(lastPinch){ zoomAt(lastPinch/d2,mx,my); pan(mx-lastMid[0],my-lastMid[1]); } lastPinch=d2; lastMid=[mx,my]; return; }
       if(p.b===2||p.b===1||p.shift) pan(dx,dy); else rot(dx,dy); });
-    cv.addEventListener('wheel',function(e){ if(document.activeElement!==cv) return; e.preventDefault(); zoomAt(Math.exp(e.deltaY*0.0015),e.clientX,e.clientY); },{passive:false});   // page scrolling is untouched until the canvas is clicked
+    cv.addEventListener('wheel',function(e){ const pinch=e.ctrlKey; if(!pinch&&document.activeElement!==cv) return; e.preventDefault();   // trackpad pinch (ctrlKey) always zooms; the plain wheel only once the canvas has focus
+      const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?400:1); zoomAt(Math.exp(Math.max(-60,Math.min(60,dy))*(pinch?0.012:0.004)),e.clientX,e.clientY); },{passive:false});   // page scrolling is untouched until the canvas is clicked
     cv.addEventListener('dblclick',view.reset);
 
     (function loop(){ if(dirty&&visible&&W){ dirty=false; R.setViewport(0,0,W,H); R.setScissorTest(true); if(view.draw) view.draw(); }
